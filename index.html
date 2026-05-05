@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CRYPTIC // PORTFOLIO</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Exo+2:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- GSAP must load before the module script -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.165.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.165.0/examples/jsm/"
+    }
+  }
+  </script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ═══ BOOT SCREEN ═══════════════════════════════════════════════════════ -->
+  <div id="boot-screen">
+    <div class="boot-content">
+      <div class="boot-logo">
+        <div class="boot-logo-glyph">◈</div>
+        THE CORE
+      </div>
+      <div id="kernel-log" class="kernel-log"></div>
+      <div class="boot-bar-track">
+        <div id="boot-bar" class="boot-bar"></div>
+      </div>
+      <div id="boot-status" class="boot-status">INITIALIZING...</div>
+    </div>
+  </div>
+
+  <!-- ═══ SCROLL SPACE ══════════════════════════════════════════════════════ -->
+  <!-- This tall div creates the scrollable distance; everything visual is fixed -->
+  <div id="scroll-container"></div>
+
+  <!-- ═══ 3D CANVAS ════════════════════════════════════════════════════════ -->
+  <div id="canvas-wrapper">
+    <canvas id="webgl-canvas"></canvas>
+  </div>
+
+  <!-- ═══ SECTION: HERO (0–33%) ════════════════════════════════════════════ -->
+  <div class="ui-section" id="section-hero">
+
+    <div class="hud-corner top-left">
+      <div class="hud-label">SYSTEM STATUS</div>
+      <div class="hud-value status-online">● ONLINE</div>
+    </div>
+
+    <div class="hud-corner top-right">
+      <div class="hud-label">CORE TEMP</div>
+      <div class="hud-value">7,342 K</div>
+    </div>
+
+    <div class="hero-title">
+      <div class="hero-eyebrow">VFX PORTFOLIO // CLASS OF 2026</div>
+      <div class="hero-name">JAKOB<br>STANDEN</div>
+      <div class="hero-role">VFX GENERALIST &nbsp;·&nbsp; COMPOSITOR &nbsp;·&nbsp; ON-SET</div>
+      <a href="#" class="reel-btn" id="reel-btn">▶&nbsp;&nbsp;PLAY SHOWREEL</a>
+    </div>
+
+    <div class="scroll-hint">
+      <span>SCROLL TO EXPLORE</span>
+      <div class="scroll-arrow">▼</div>
+    </div>
+
+    <!-- Project quick-nav — click any crystal to jump to the work section -->
+    <div class="data-crystals">
+      <div class="crystal" data-scroll-work>
+        <div class="crystal-bubble">◉</div>
+        <div class="crystal-bar">
+          <div class="crystal-label">REFLECTIONS</div>
+          <div class="crystal-type">VFX COMPOSITING</div>
+        </div>
+      </div>
+      <div class="crystal" data-scroll-work>
+        <div class="crystal-bubble">◉</div>
+        <div class="crystal-bar">
+          <div class="crystal-label">FMP — DISSECTION</div>
+          <div class="crystal-type">FINAL MAJOR PROJECT</div>
+        </div>
+      </div>
+      <div class="crystal crystal-inactive" data-scroll-work>
+        <div class="crystal-bubble">◌</div>
+        <div class="crystal-bar">
+          <div class="crystal-label">PROJECT 03</div>
+          <div class="crystal-type">COMING SOON</div>
+        </div>
+      </div>
+      <div class="crystal crystal-inactive" data-scroll-work>
+        <div class="crystal-bubble">◌</div>
+        <div class="crystal-bar">
+          <div class="crystal-label">PROJECT 04</div>
+          <div class="crystal-type">COMING SOON</div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /section-hero -->
+
+  <!-- ═══ SECTION: WORK (25–50%) ══════════════════════════════════════════════ -->
+  <div class="ui-section" id="section-work">
+
+    <div class="work-header">
+      <div class="hud-label">SELECTED WORKS</div>
+      <div class="hud-value">HOVER TO EXPAND</div>
+    </div>
+
+    <div class="work-panels">
+
+      <div class="work-item">
+        <div class="work-bubble">◉</div>
+        <div class="work-card">
+          <div class="work-card-header">
+            <div>
+              <div class="work-title">REFLECTIONS</div>
+              <div class="work-type">THE ROOKIES — MONTHLY COMPETITION</div>
+              <div class="work-award">★ FINALIST — HIGHLY COMMENDED</div>
+            </div>
+            <div class="work-index">01</div>
+          </div>
+          <div class="work-tags">
+            <span class="work-tag">COMPOSITING</span>
+            <span class="work-tag">LAYOUT</span>
+            <span class="work-tag">GRADING</span>
+          </div>
+          <div class="work-thumb">
+            <video class="work-thumb-video" muted playsinline loop preload="metadata"
+                   src="Reflection_V003.mp4"></video>
+          </div>
+          <div class="work-actions">
+            <a href="#" class="work-btn"
+               data-video="Reflection_V003.mp4"
+               data-title="REFLECTIONS — FINAL PIECE">▶&nbsp; FINAL PIECE</a>
+            <a href="#" class="work-btn"
+               data-video="Reflections Breakdown.mov"
+               data-title="REFLECTIONS — BREAKDOWN">◈&nbsp; BREAKDOWN</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="work-item">
+        <div class="work-bubble">◉</div>
+        <div class="work-card">
+          <div class="work-card-header">
+            <div>
+              <div class="work-title">DISSECTION</div>
+              <div class="work-type">FINAL MAJOR PROJECT</div>
+            </div>
+            <div class="work-index">02</div>
+          </div>
+          <div class="work-tags">
+            <span class="work-tag">PREVIS</span>
+            <span class="work-tag">EDITORIAL</span>
+            <span class="work-tag">MATCHMOVE</span>
+            <span class="work-tag">LOOKDEV</span>
+            <span class="work-tag">LAYOUT</span>
+            <span class="work-tag">LIGHTING</span>
+            <span class="work-tag">COMPOSITING</span>
+          </div>
+          <div class="work-thumb"></div>
+          <div class="work-actions">
+            <a href="#" class="work-btn work-btn-soon">◈&nbsp; BREAKDOWN INCOMING</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="work-item">
+        <div class="work-bubble">◉</div>
+        <div class="work-card">
+          <div class="work-card-header">
+            <div>
+              <div class="work-title">PROJECT TITLE</div>
+              <div class="work-type">MOTION DESIGN</div>
+            </div>
+            <div class="work-index">03</div>
+          </div>
+          <div class="work-thumb">THUMBNAIL</div>
+          <div class="work-actions">
+            <a href="#" class="work-btn">▶&nbsp; FINAL PIECE</a>
+            <a href="#" class="work-btn">◈&nbsp; BREAKDOWN</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="work-item">
+        <div class="work-bubble">◉</div>
+        <div class="work-card">
+          <div class="work-card-header">
+            <div>
+              <div class="work-title">PROJECT TITLE</div>
+              <div class="work-type">FX SIMULATION</div>
+            </div>
+            <div class="work-index">04</div>
+          </div>
+          <div class="work-thumb">THUMBNAIL</div>
+          <div class="work-actions">
+            <a href="#" class="work-btn">▶&nbsp; FINAL PIECE</a>
+            <a href="#" class="work-btn">◈&nbsp; BREAKDOWN</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </div><!-- /section-work -->
+
+  <!-- ═══ SECTION: BIO (50–75%) ════════════════════════════════════════════ -->
+  <div class="ui-section" id="section-bio">
+
+    <div class="bio-panel">
+      <div class="panel-header">
+        <span class="panel-tag">SYS.BIO</span>
+        <span class="panel-line"></span>
+      </div>
+
+      <h2 class="bio-name">JAKOB STANDEN</h2>
+
+      <p class="bio-text">
+        Junior VFX generalist with core strengths in compositing, matchmove,
+        lookdev, and lighting. On-set experience in data acquisition — HDRI,
+        reference cameras, and photogrammetry. Rookies 2025 Finalist — Highly
+        Commended. Commencing Masters at ARTFX London, September 2026.
+      </p>
+
+      <div class="discipline-list">
+        <div class="disc-section-label">CORE STRENGTHS</div>
+        <div class="discipline-item">
+          <span class="disc-glyph">◈</span>
+          <span>COMPOSITING &amp; VFX INTEGRATION</span>
+        </div>
+        <div class="discipline-item">
+          <span class="disc-glyph">◈</span>
+          <span>MATCHMOVE &amp; CAMERA TRACKING</span>
+        </div>
+        <div class="discipline-item">
+          <span class="disc-glyph">◈</span>
+          <span>LOOKDEV, LIGHTING &amp; LAYOUT</span>
+        </div>
+        <div class="discipline-item">
+          <span class="disc-glyph">◈</span>
+          <span>ON-SET DATA ACQUISITION</span>
+        </div>
+        <div class="disc-section-label disc-section-dev">IN DEVELOPMENT</div>
+        <div class="discipline-item disc-dev">
+          <span class="disc-glyph disc-glyph-dev">◇</span>
+          <span>HARD SURFACE MODELLING &amp; TEXTURING</span>
+        </div>
+        <div class="discipline-item disc-dev">
+          <span class="disc-glyph disc-glyph-dev">◇</span>
+          <span>FX SIMULATION &amp; DYNAMICS</span>
+        </div>
+      </div>
+
+      <div class="software-strip">
+        <span class="sw-tag">NUKE</span>
+        <span class="sw-tag">HOUDINI</span>
+        <span class="sw-tag">DAVINCI RESOLVE</span>
+        <span class="sw-tag">SOLARIS USD</span>
+        <span class="sw-tag">KARMA</span>
+        <span class="sw-tag">PYTHON</span>
+      </div>
+    </div>
+
+    <div class="hud-corner top-right bio-stats">
+      <div class="stat-block">
+        <div class="stat-value">3RD</div>
+        <div class="stat-label">YEAR</div>
+      </div>
+      <div class="stat-block">
+        <div class="stat-value">12+</div>
+        <div class="stat-label">PROJECTS</div>
+      </div>
+      <div class="stat-block">
+        <div class="stat-value">2026</div>
+        <div class="stat-label">GRAD</div>
+      </div>
+    </div>
+
+  </div><!-- /section-bio -->
+
+  <!-- ═══ SECTION: CONTACT (75–100%) ══════════════════════════════════════ -->
+  <div class="ui-section" id="section-contact">
+
+    <div class="terminal-panel" id="contact-terminal">
+      <div class="terminal-header">
+        <span class="terminal-dot"></span>
+        <span class="terminal-dot"></span>
+        <span class="terminal-dot"></span>
+        <span class="terminal-title">CONTACT_TERMINAL &nbsp;v2.6</span>
+        <span class="t-live status-online">● LIVE</span>
+      </div>
+      <div class="terminal-body">
+
+        <div class="terminal-line tl-anim" style="--d:0.05s">
+          <span class="t-prompt">&gt;</span>
+          <span class="t-text">CORE UPLINK ESTABLISHED. IDENTITY VERIFIED.</span>
+        </div>
+        <div class="terminal-line tl-anim" style="--d:0.35s">
+          <span class="t-prompt">&gt;</span>
+          <span class="t-text">SUBJECT: <span class="t-hl">JAKOB STANDEN // VFX ARTIST &amp; COMPOSITOR</span></span>
+        </div>
+        <div class="terminal-line tl-anim" style="--d:0.65s">
+          <span class="t-prompt">&gt;</span>
+          <span class="t-text">CHANNEL: <span class="t-hl">cryptichq03@gmail.com</span></span>
+        </div>
+        <div class="terminal-line tl-anim" style="--d:0.90s">
+          <span class="t-prompt">&gt;</span>
+          <span class="t-text">STATUS: <span class="t-hl">AVAILABLE SUMMER 2026 · MASTERS ARTFX LONDON, SEPT 2026</span></span>
+        </div>
+
+        <div class="t-divider tl-anim" style="--d:1.15s"></div>
+
+        <div class="terminal-links tl-anim" style="--d:1.35s">
+          <a href="mailto:cryptichq03@gmail.com" class="t-link t-link-full">
+            <span class="t-link-icon">✉</span>
+            <div class="t-link-content">
+              <div class="t-link-label">EMAIL</div>
+              <div class="t-link-sub">cryptichq03@gmail.com</div>
+            </div>
+          </a>
+          <a href="https://www.linkedin.com/in/jakob-standen-10474b297/" class="t-link" target="_blank" rel="noopener">
+            <span class="t-link-icon">◉</span>
+            <span>LINKEDIN</span>
+          </a>
+          <a href="https://www.instagram.com/cryptic.hq/" class="t-link" target="_blank" rel="noopener">
+            <span class="t-link-icon">◈</span>
+            <span>INSTAGRAM</span>
+          </a>
+          <a href="CV_JakobStanden.pdf" class="t-link" download>
+            <span class="t-link-icon">⬇</span>
+            <span>DOWNLOAD CV</span>
+          </a>
+        </div>
+
+        <div class="terminal-line tl-anim" style="--d:1.7s">
+          <span class="t-prompt">&gt;</span>
+          <span class="t-text t-blink">_</span>
+        </div>
+
+      </div>
+    </div>
+
+  </div><!-- /section-contact -->
+
+  <!-- ═══ WORK DETAIL OVERLAY ════════════════════════════════════════════ -->
+  <div id="work-overlay" class="work-overlay">
+    <div class="work-overlay-inner">
+
+      <!-- Circular orb — video lives inside here -->
+      <div class="wo-orb-wrap">
+        <div class="wo-orb">
+          <video class="wo-video" id="wo-video" muted playsinline loop></video>
+          <div class="wo-no-preview" id="wo-no-preview">◈</div>
+        </div>
+        <div class="wo-orb-ring"></div>
+        <div class="wo-orb-ring-outer"></div>
+      </div>
+
+      <!-- Mechanical arm connecting orb to panel -->
+      <div class="wo-connector"></div>
+
+      <!-- Skewed info panel -->
+      <div class="work-overlay-panel">
+        <div class="wo-ghost-index" id="wo-index">01</div>
+        <div class="wo-body">
+          <div class="wo-tag" id="wo-type">VFX COMPOSITING</div>
+          <div class="wo-title" id="wo-title">PROJECT</div>
+          <div class="wo-rule"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══ VIDEO LIGHTBOX ═══════════════════════════════════════════════════ -->
+  <div id="video-lightbox" class="video-lightbox">
+    <div class="lightbox-backdrop"></div>
+    <div class="lightbox-panel">
+      <div class="lightbox-header">
+        <span class="lightbox-label">NOW PLAYING</span>
+        <span class="lightbox-title" id="lightbox-title"></span>
+        <button class="lightbox-close" id="lightbox-close">✕ CLOSE</button>
+      </div>
+      <video class="lightbox-video" id="lightbox-video" controls playsinline></video>
+    </div>
+  </div>
+
+  <!-- ═══ SCANLINE OVERLAY ══════════════════════════════════════════════════ -->
+  <div id="scanlines"></div>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+# Video files — host these on Backblaze B2, not GitHub (exceed 100MB limit)
+*.mp4
+*.mov
+*.avi
+*.mkv
+compressed_vids/
+
+# OS clutter
+.DS_Store
+Thumbs.db
+desktop.ini
